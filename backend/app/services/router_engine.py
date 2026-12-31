@@ -148,7 +148,6 @@ class ConnectionPoolManager:
                 kwargs={
                     "row_factory": dict_row,
                     "connect_timeout": max(3, int(settings.DEFAULT_QUERY_TIMEOUT_SECONDS)),
-                    "options": f"-c statement_timeout={int(settings.DEFAULT_QUERY_TIMEOUT_SECONDS * 1000)}",
                 },
                 open=True,
             )

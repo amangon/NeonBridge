@@ -26,9 +26,10 @@ def test_postgres_uri(raw_uri: str) -> dict[str, Any]:
             info.normalized_uri,
             row_factory=dict_row,
             connect_timeout=max(3, int(settings.DEFAULT_QUERY_TIMEOUT_SECONDS)),
-            options=f"-c statement_timeout={int(settings.DEFAULT_QUERY_TIMEOUT_SECONDS * 1000)}",
         ) as conn:
             with conn.cursor() as cur:
+                # Set timeout inside session instead of startup options so Neon -pooler endpoints work cleanly
+                cur.execute(f"SET statement_timeout = {int(settings.DEFAULT_QUERY_TIMEOUT_SECONDS * 1000)}")
                 cur.execute("SELECT version() AS ver, pg_database_size(current_database()) AS db_size")
                 meta = cur.fetchone() or {}
                 cur.execute(

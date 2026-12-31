@@ -74,7 +74,10 @@ export default function SqlWorkspacePage() {
       setError("Select at least one database.");
       return;
     }
-    const execId = crypto.randomUUID();
+    const execId =
+      typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+        ? crypto.randomUUID()
+        : `exec-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
     setActiveExecId(execId);
     setRunning(true);
     setError("");

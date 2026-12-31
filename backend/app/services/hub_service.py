@@ -449,7 +449,7 @@ def search_catalog_across_dbs(
                             """
                             SELECT table_schema, table_name, table_type
                             FROM information_schema.tables
-                            WHERE table_schema NOT LIKE 'pg_%' AND table_schema <> 'information_schema'
+                            WHERE table_schema NOT LIKE 'pg_%%' AND table_schema <> 'information_schema'
                               AND table_name ILIKE %s
                             LIMIT 50
                             """,
@@ -470,7 +470,7 @@ def search_catalog_across_dbs(
                             """
                             SELECT table_schema, table_name, column_name, data_type
                             FROM information_schema.columns
-                            WHERE table_schema NOT LIKE 'pg_%' AND table_schema <> 'information_schema'
+                            WHERE table_schema NOT LIKE 'pg_%%' AND table_schema <> 'information_schema'
                               AND column_name ILIKE %s
                             LIMIT 100
                             """,
